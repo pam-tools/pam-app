@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAM Lead Master - Pesona Alam Merbabu</title>
+    <!-- Tailwind CSS untuk Styling Responsif Premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#f2f8f5',
+                            100: '#e2f0e9',
+                            200: '#c5e2d4',
+                            300: '#99cbaf',
+                            400: '#69ab87',
+                            500: '#478e68',
+                            600: '#357151',
+                            700: '#2c5b42',
+                            800: '#064e3b', /* Warna Utama Hijau Hutan */
+                            900: '#1b3829',
+                            950: '#011c15',
+                        },
+                        gold: {
+                            50: '#fdfbeb',
+                            100: '#fbf7cb',
+                            200: '#f6ee96',
+                            300: '#eedf57',
+                            400: '#e3ca29',
+                            500: '#ca8a04', /* Warna Utama Emas */
+                            600: '#b89d1a',
+                            700: '#917513',
+                            800: '#755c14',
+                            950: '#413107',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Urbanist', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background-color: #0b1511;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-100 antialiased">
+
+    <!-- TOP BAR NAVIGATION -->
+    <header class="bg-forest-950 border-b border-gold-500/20 px-6 py-4 sticky top-0 z-40 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-gold-500/10 text-gold-500 p-2.5 rounded-xl border border-gold-500/30">
+                    <i class="fa-solid fa-mountain-sun text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-wide text-gold-100">PAM Lead Master</h1>
+                    <p class="text-xs text-gold-500 font-semibold tracking-wider uppercase">Pesona Alam Merbabu CRM & Blast</p>
+                </div>
+            </div>
+            
+            <!-- Tab Menu -->
+            <nav class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
+                <button onclick="switchTab('dashboard')" id="btn-tab-dashboard" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-gold-500 text-forest-950 flex items-center gap-2 shadow-lg shadow-gold-500/20">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </button>
+                <button onclick="switchTab('leads')" id="btn-tab-leads" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-emerald-100 hover:bg-forest-900 flex items-center gap-2">
+                    <i class="fa-solid fa-users"></i> Database Leads
+                </button>
+                <button onclick="switchTab('blast')" id="btn-tab-blast" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-emerald-100 hover:bg-forest-900 flex items-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> WhatsApp Blast
+                </button>
+                <button onclick="switchTab('templates')" id="btn-tab-templates" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-emerald-100 hover:bg-forest-900 flex items-center gap-2">
+                    <i class="fa-solid fa-message"></i> Template Pesan
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6">
+
+        <!-- ================== 1. TAB: DASHBOARD ================== -->
+        <section id="tab-dashboard" class="tab-content space-y-6">
+            <!-- Banner Utama Info Properti -->
+            <div class="relative bg-gradient-to-r from-forest-950 via-forest-900 to-forest-800 border border-gold-500/20 rounded-2xl p-6 md:p-8 overflow-hidden shadow-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/10 text-gold-400 border border-gold-500/20">
+                        <i class="fa-solid fa-map-pin"></i> Kopeng, Kaki Gunung Merbabu (1500 MDPL)
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gold-100">Otomasi Lead Follow-Up Kavling Villa Wisata</h2>
+                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                        Sistem manajemen data hasil iklan Facebook & Instagram Ads (Meta Ads) untuk produk **Pesona Alam Merbabu (PAM)**. Hubungi konsumen kurang dari 5 menit menggunakan sistem penargetan cerdas WhatsApp.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button onclick="openModal('modalAddLead')" class="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold transition-all shadow-lg shadow-gold-500/20 flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> Tambah Lead Manual
+                    </button>
+                    <button onclick="switchTab('leads')" class="px-5 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-gold-100 border border-gold-500/20 font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-file-import"></i> Upload CSV Meta
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Real-Time -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-forest-900/40 backdrop-blur border border-forest-800 p-5 rounded-2xl relative overflow-hidden">
+                    <div class="absolute right-4 top-4 text-forest-800/60 text-4xl"><i class="fa-solid fa-users"></i></div>
+                    <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Total Leads</p>
+                    <h3 id="stat-total-leads" class="text-4xl font-extrabold text-gold-100 mt-2">0</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Akumulasi semua data masuk</p>
+                </div>
+                <div class="bg-forest-900/40 backdrop-blur border border-forest-800 p-5 rounded-2xl relative overflow-hidden">
+                    <div class="absolute right-4 top-4 text-forest-800/60 text-4xl"><i class="fa-solid fa-comment-dots"></i></div>
+                    <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Sudah Difollow-up</p>
+                    <h3 id="stat-contacted-leads" class="text-4xl font-extrabold text-sky-400 mt-2">0</h3>
+                    <p id="stat-contacted-percent" class="text-[11px] text-slate-400 mt-1">0% dari total database</p>
+                </div>
+                <div class="bg-forest-900/40 backdrop-blur border border-forest-800 p-5 rounded-2xl relative overflow-hidden">
+                    <div class="absolute right-4 top-4 text-forest-800/60 text-4xl"><i class="fa-solid fa-fire-flame-simple"></i></div>
+                    <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Hot Prospek</p>
+                    <h3 id="stat-hot-leads" class="text-4xl font-extrabold text-amber-500 mt-2">0</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Peminat serius & rencana survey</p>
+                </div>
+                <div class="bg-forest-900/40 backdrop-blur border border-forest-800 p-5 rounded-2xl relative overflow-hidden">
+                    <div class="absolute right-4 top-4 text-forest-800/60 text-4xl"><i class="fa-solid fa-handshake"></i></div>
+                    <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Sold (Closing Unit)</p>
+                    <h3 id="stat-sold-leads" class="text-4xl font-extrabold text-emerald-400 mt-2">0</h3>
+                    <p id="stat-conversion-rate" class="text-[11px] text-slate-400 mt-1">Tingkat konversi deal: 0%</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Analytics Main -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Performa Kampanye Iklan Meta -->
+                <div class="lg:col-span-2 bg-forest-900/20 border border-forest-850 rounded-2xl p-6 space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-gold-100">Performa Campaign Iklan Meta Ads</h3>
+                        <span class="text-xs bg-forest-850 text-gold-400 border border-gold-500/20 px-3 py-1 rounded-full font-semibold">Real-Time Data</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-forest-950/80 p-4 rounded-xl border border-forest-850 space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-bold text-emerald-100"><i class="fa-brands fa-facebook-f text-blue-500 mr-2"></i>PAM - Jabodetabek Target Promo</span>
+                                <span class="font-semibold text-gold-400" id="campaign-1-count">0 Leads</span>
+                            </div>
+                            <div class="w-full bg-forest-900 h-2.5 rounded-full overflow-hidden">
+                                <div id="campaign-1-bar" class="bg-gold-500 h-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-forest-950/80 p-4 rounded-xl border border-forest-850 space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-bold text-emerald-100"><i class="fa-brands fa-instagram text-pink-500 mr-2"></i>PAM - Lookalike Audience Villa Owner</span>
+                                <span class="font-semibold text-gold-400" id="campaign-2-count">0 Leads</span>
+                            </div>
+                            <div class="w-full bg-forest-900 h-2.5 rounded-full overflow-hidden">
+                                <div id="campaign-2-bar" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-forest-950/80 p-4 rounded-xl border border-forest-850 space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-bold text-emerald-100"><i class="fa-solid fa-users-viewfinder text-amber-500 mr-2"></i>PAM - Retargeting Pengunjung Web</span>
+                                <span class="font-semibold text-gold-400" id="campaign-3-count">0 Leads</span>
+                            </div>
+                            <div class="w-full bg-forest-900 h-2.5 rounded-full overflow-hidden">
+                                <div id="campaign-3-bar" class="bg-amber-500 h-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Poin Penting Materi Promosi (Untuk dibaca Sales saat nelpon/chat) -->
+                    <div class="border-t border-forest-850 pt-5 space-y-3">
+                        <h4 class="text-sm font-bold text-gold-400 uppercase tracking-wider"><i class="fa-solid fa-circle-info mr-1"></i> Selling Point Kavling Pesona Alam Merbabu:</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
+                            <div class="p-3 bg-forest-950/40 rounded-xl flex items-center gap-2"><i class="fa-solid fa-temperature-low text-sky-400"></i> Udara bersih & sejuk (16-22 derajat Celcius)</div>
+                            <div class="p-3 bg-forest-950/40 rounded-xl flex items-center gap-2"><i class="fa-solid fa-hot-tub-person text-amber-500"></i> Air Hangat Alami (Hot Spring Pool) dalam kawasan</div>
+                            <div class="p-3 bg-forest-950/40 rounded-xl flex items-center gap-2"><i class="fa-solid fa-road text-emerald-400"></i> Paving Block lebar 6 s/d 8 meter</div>
+                            <div class="p-3 bg-forest-950/40 rounded-xl flex items-center gap-2"><i class="fa-solid fa-file-shield text-gold-500"></i> Sertifikat SHM Split Ready & Free Balik Nama</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sebaran Progres Follow-Up -->
+                <div class="bg-forest-900/20 border border-forest-850 rounded-2xl p-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold text-gold-100 border-b border-forest-850 pb-3">Status Distribusi Follow-up</h3>
+                        <div class="space-y-3.5" id="status-distribution-container">
+                            <!-- Diisi Otomatis oleh JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="bg-forest-950/60 p-4 rounded-xl border border-forest-850 space-y-2 mt-4">
+                        <div class="flex items-start gap-3">
+                            <div class="text-emerald-400 text-xl mt-0.5"><i class="fa-brands fa-whatsapp"></i></div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gold-100">WhatsApp Mass Blast Terbuka</h4>
+                                <p class="text-[11px] text-slate-400">Gunakan fitur ini di Tab WhatsApp Blast untuk mengingatkan janji survey secara massal dan aman.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================== 2. TAB: DATABASE LEADS ================== -->
+        <section id="tab-leads" class="tab-content hidden space-y-6">
+            <!-- Header Kontrol Database -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-forest-900/20 p-5 rounded-2xl border border-forest-850">
+                <div>
+                    <h2 class="text-2xl font-bold text-gold-100">Database Calon Pembeli (Leads)</h2>
+                    <p class="text-xs text-slate-400">Kelola prospek dari hasil iklan Facebook/Instagram Ads. Update status progres secara berkala.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                    <button onclick="openModal('modalAddLead')" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold transition text-sm flex items-center gap-2 shadow-lg shadow-gold-500/10">
+                        <i class="fa-solid fa-user-plus"></i> Tambah Manual
+                    </button>
+                    <!-- Trigger file upload CSV -->
+                    <label class="px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-gold-100 border border-gold-500/20 font-semibold cursor-pointer text-sm flex items-center gap-2 transition">
+                        <i class="fa-solid fa-file-csv"></i> Import CSV Meta Ads
+                        <input type="file" id="csv-file-input" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
+                    </label>
+                    <button onclick="resetToDemoData()" class="px-4 py-2.5 rounded-xl bg-red-950 text-red-300 border border-red-900 hover:bg-red-900/50 font-semibold text-sm flex items-center gap-2 transition">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pencarian & Filter -->
+            <div class="bg-forest-900/10 p-4 rounded-xl border border-forest-850 flex flex-col md:flex-row gap-3">
+                <div class="flex-grow relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="search-lead-input" onkeyup="filterLeads()" placeholder="Cari nama, nomor WhatsApp, atau nama kampanye iklan..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 placeholder-slate-500 focus:border-gold-500 focus:outline-none transition-all text-sm">
+                </div>
+                <div class="w-full md:w-60">
+                    <select id="filter-status-select" onchange="filterLeads()" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none transition-all text-sm">
+                        <option value="ALL">Semua Progres Follow-Up</option>
+                        <option value="New">Baru (Belum Dihubungi)</option>
+                        <option value="Attempted">Mencoba Menghubungi</option>
+                        <option value="Contacted">Tersambung (Sedang Hubungan)</option>
+                        <option value="Hot Prospek">Hot Prospek (Sangat Minat)</option>
+                        <option value="Survey Lokasi">Booking/Survey Lokasi</option>
+                        <option value="Closed / Sold">Closed / Deal Unit</option>
+                        <option value="Lost">Lost / Tidak Tertarik</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tabel Data Leads -->
+            <div class="bg-forest-950/40 border border-forest-850 rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-forest-950/80 border-b border-forest-850 text-gold-400 font-serif">
+                                <th class="p-4 text-sm font-semibold">Nama Kontak</th>
+                                <th class="p-4 text-sm font-semibold">Kampanye Iklan Meta</th>
+                                <th class="p-4 text-sm font-semibold">Status Progres</th>
+                                <th class="p-4 text-sm font-semibold">Tanggal Masuk</th>
+                                <th class="p-4 text-sm font-semibold">Catatan Kebutuhan</th>
+                                <th class="p-4 text-sm font-semibold text-center">Aksi Cepat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-table-body" class="divide-y divide-forest-900/30">
+                            <!-- Diisi Otomatis oleh JS -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- State Kosong jika data nihil -->
+                <div id="leads-empty-state" class="hidden p-12 text-center space-y-3 bg-forest-950/20">
+                    <div class="text-gold-500 text-5xl"><i class="fa-solid fa-folder-open"></i></div>
+                    <h3 class="text-lg font-bold text-gold-100">Database Kosong</h3>
+                    <p class="text-sm text-slate-400 max-w-md mx-auto">Silakan upload file CSV iklan Facebook Lead Form Anda atau gunakan tombol Tambah Manual untuk mulai mengisi data.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================== 3. TAB: WHATSAPP BLAST ================== -->
+        <section id="tab-blast" class="tab-content hidden space-y-6">
+            <div class="bg-forest-900/20 p-5 rounded-2xl border border-forest-850">
+                <h2 class="text-2xl font-bold text-gold-100">WhatsApp Mass Blast & Follow-Up Massal</h2>
+                <p class="text-xs text-slate-400 mt-1">Gunakan fitur ini untuk mengirim pengumuman, brosur, atau promo berkala kepada segmen leads tertentu secara massal dengan simulator anti-spam (jeda acak).</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Panel Konfigurasi Pesan -->
+                <div class="lg:col-span-2 bg-forest-900/10 border border-forest-850 rounded-2xl p-6 space-y-6">
+                    <h3 class="text-xl font-bold text-gold-100 border-b border-forest-850 pb-3">Konfigurasi Pengiriman</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Pilih Target Segmen -->
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-gold-400 uppercase tracking-wider">1. Pilih Target Penerima (Berdasarkan Status):</label>
+                            <select id="blast-filter-status" onchange="calculateBlastTargetCount()" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none transition-all text-sm">
+                                <option value="ALL">Kirim ke Semua Database Leads</option>
+                                <option value="New">Hanya Leads Baru (Follow-Up Pertama)</option>
+                                <option value="Contacted">Hanya Leads Tersambung (Info Perkembangan)</option>
+                                <option value="Hot Prospek">Hanya Hot Prospek (Undangan Survey Khusus)</option>
+                                <option value="Survey Lokasi">Hanya yang Sudah Booking / Pernah Survey</option>
+                            </select>
+                            <p class="text-[11px] text-slate-400 mt-1" id="blast-penerima-count">Jumlah sasaran: 0 leads terpilih.</p>
+                        </div>
+
+                        <!-- Pilih Template -->
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-gold-400 uppercase tracking-wider">2. Gunakan Template Chat WA:</label>
+                            <select id="blast-template-select" onchange="applyTemplateToBlastMessage()" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none transition-all text-sm">
+                                <!-- Terisi otomatis -->
+                            </select>
+                        </div>
+
+                        <!-- Editor Isi Pesan -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <label class="block text-xs font-bold text-gold-400 uppercase tracking-wider">3. Edit Isi Pesan WhatsApp:</label>
+                                <div class="flex gap-1">
+                                    <button onclick="insertTagIntoBlast('{nama}')" class="px-2 py-0.5 bg-forest-800 text-gold-400 border border-gold-500/20 text-[10px] font-bold rounded-md hover:bg-forest-700 transition">{nama}</button>
+                                    <button onclick="insertTagIntoBlast('{kavling}')" class="px-2 py-0.5 bg-forest-800 text-gold-400 border border-gold-500/20 text-[10px] font-bold rounded-md hover:bg-forest-700 transition">{kavling}</button>
+                                </div>
+                            </div>
+                            <textarea id="blast-message-textarea" rows="8" class="w-full p-4 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 placeholder-slate-600 focus:border-gold-500 focus:outline-none transition-all text-sm font-mono leading-relaxed" placeholder="Tulis pesan Anda di sini. Tag {nama} akan diganti otomatis sesuai nama masing-masing prospek."></textarea>
+                        </div>
+
+                        <!-- Pengaturan Jeda & Metode -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gold-400 uppercase tracking-wider">Jeda Waktu Acak (Kemanan Akun):</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="blast-delay-input" value="3" min="1" class="w-full px-3 py-2 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none transition text-sm">
+                                    <span class="text-xs text-slate-400 shrink-0">Detik per nomor</span>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-gold-400 uppercase tracking-wider">Metode Pengiriman:</label>
+                                <select id="blast-send-method" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none transition text-sm">
+                                    <option value="simulation" selected>Cloud Server Simulator (Aman & Otomatis)</option>
+                                    <option value="direct">WhatsApp Web Direct Integration</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Eksekusi -->
+                        <button onclick="startBlastQueue()" class="w-full py-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-forest-950 font-bold transition-all shadow-lg shadow-gold-500/10 flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-paper-plane"></i> Mulai Pengiriman Blast Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pemantau & Logs Aktivitas -->
+                <div class="bg-forest-900/10 border border-forest-850 rounded-2xl p-6 space-y-6">
+                    <h3 class="text-xl font-bold text-gold-100 border-b border-forest-850 pb-3">Status & Progress</h3>
+                    
+                    <!-- Progress Pengiriman -->
+                    <div id="blast-progress-box" class="space-y-3 hidden">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span class="text-gold-400 flex items-center gap-1.5"><i class="fa-solid fa-spinner animate-spin"></i> Sedang Mengirim...</span>
+                            <span id="blast-progress-percent" class="text-gold-100">0% (0/0)</span>
+                        </div>
+                        <div class="w-full bg-forest-950 h-3 rounded-full overflow-hidden">
+                            <div id="blast-progress-bar" class="bg-gradient-to-r from-gold-500 to-emerald-400 h-full w-0 transition-all duration-300"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-slate-400">
+                            <span id="blast-progress-current-recipient">Menyiapkan pengiriman...</span>
+                            <button onclick="stopBlastQueue()" class="text-red-400 hover:text-red-300 font-bold"><i class="fa-solid fa-circle-stop"></i> Jeda</button>
+                        </div>
+                    </div>
+
+                    <!-- Idle Info -->
+                    <div id="blast-idle-state" class="py-12 text-center text-slate-500 space-y-2">
+                        <i class="fa-solid fa-receipt text-4xl text-forest-900"></i>
+                        <p class="text-xs">Antrean pengiriman sedang tidak berjalan.</p>
+                    </div>
+
+                    <!-- Live Dispatch Logs -->
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center text-xs font-bold text-gold-400 uppercase tracking-wider">
+                            <span>Aktivitas Pengiriman</span>
+                            <button onclick="clearBlastLogs()" class="text-slate-500 hover:text-red-400 transition">Bersihkan</button>
+                        </div>
+                        <div id="blast-logs-container" class="bg-forest-950/80 border border-forest-850 rounded-xl h-64 overflow-y-auto p-3.5 text-xs font-mono space-y-2">
+                            <div class="text-slate-500 italic">[LOGS] Tidak ada aktivitas pengiriman.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================== 4. TAB: TEMPLATE CHAT ================== -->
+        <section id="tab-templates" class="tab-content hidden space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-forest-900/20 p-5 rounded-2xl border border-forest-850">
+                <div>
+                    <h2 class="text-2xl font-bold text-gold-100">Template Chat WhatsApp Marketing</h2>
+                    <p class="text-xs text-slate-400">Kelola kumpulan draft pesan yang sering digunakan agar tim sales dapat bekerja lebih cepat.</p>
+                </div>
+                <button onclick="openModal('modalAddTemplate')" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold transition text-sm flex items-center gap-2 shadow-lg shadow-gold-500/10">
+                    <i class="fa-solid fa-plus"></i> Buat Template Baru
+                </button>
+            </div>
+
+            <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Diisi otomatis oleh JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER ACCENTS -->
+    <footer class="bg-forest-950 border-t border-forest-900 py-6 text-center text-xs text-slate-500 space-y-1">
+        <p>&copy; 2026 PAM Lead Master - Kavling Villa Wisata Pesona Alam Merbabu.</p>
+        <p>Aplikasi Penjualan Terintegrasi. Semua data tersimpan di memori aman komputer Anda.</p>
+    </footer>
+
+
+    <!-- ================== MODAL: TAMBAH LEAD MANUAL ================== -->
+    <div id="modalAddLead" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+        <div class="bg-forest-900 border border-gold-500/20 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col text-slate-100">
+            <div class="bg-forest-950 px-6 py-4 border-b border-forest-850 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gold-100"><i class="fa-solid fa-user-plus text-gold-500 mr-2"></i>Tambah Lead Prospek Baru</h3>
+                <button onclick="closeModal('modalAddLead')" class="text-slate-400 hover:text-gold-400 transition text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="form-add-lead" onsubmit="saveLeadManual(event)" class="p-6 space-y-4">
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Nama Lengkap Prospek:</label>
+                    <input type="text" id="input-lead-name" required placeholder="Contoh: Bpk. Hermawan Wijaya" class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 placeholder-slate-600 focus:border-gold-500 focus:outline-none text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Nomor WhatsApp (Aktif):</label>
+                        <input type="tel" id="input-lead-phone" required placeholder="Contoh: 08123456789" class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 placeholder-slate-600 focus:border-gold-500 focus:outline-none text-sm">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Asal Iklan (Kampanye):</label>
+                        <select id="input-lead-campaign" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none text-sm">
+                            <option value="PAM - Jabodetabek Target Promo">PAM - Jabodetabek Target Promo</option>
+                            <option value="PAM - Lookalike Audience Villa Owner">PAM - Lookalike Audience Villa Owner</option>
+                            <option value="PAM - Retargeting Pengunjung Web">PAM - Retargeting Pengunjung Web</option>
+                            <option value="Input Manual (Sales)">Input Manual (Offline / Sales Lapangan)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Status Tindak Lanjut:</label>
+                        <select id="input-lead-status" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none text-sm">
+                            <option value="New" selected>Baru (Belum Dihubungi)</option>
+                            <option value="Attempted">Mencoba Menghubungi</option>
+                            <option value="Contacted">Tersambung (Chatting)</option>
+                            <option value="Hot Prospek">Hot Prospek</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Minat Blok Kavling (Opsional):</label>
+                        <input type="text" id="input-lead-kavling" placeholder="Contoh: Blok B-07 atau A-12" class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 placeholder-slate-600 focus:border-gold-500 focus:outline-none text-sm">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Catatan Detail Kebutuhan:</label>
+                    <textarea id="input-lead-notes" rows="3" placeholder="Contoh: Cari kavling hadap timur dengan pemandangan pegunungan bersih. Anggaran cocok." class="w-full p-3.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 placeholder-slate-600 focus:border-gold-500 focus:outline-none text-sm"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-forest-850">
+                    <button type="button" onclick="closeModal('modalAddLead')" class="px-4 py-2.5 rounded-xl bg-forest-850 hover:bg-forest-800 text-slate-300 font-semibold text-sm transition">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm transition shadow-lg shadow-gold-500/15">Simpan Prospek</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================== MODAL: EDIT & UPDATE DATA LEADS ================== -->
+    <div id="modalEditLead" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+        <div class="bg-forest-900 border border-gold-500/20 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col text-slate-100">
+            <div class="bg-forest-950 px-6 py-4 border-b border-forest-850 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gold-100"><i class="fa-solid fa-user-pen text-gold-500 mr-2"></i>Update Progres Prospek</h3>
+                <button onclick="closeModal('modalEditLead')" class="text-slate-400 hover:text-gold-400 transition text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="form-edit-lead" onsubmit="updateLeadDetail(event)" class="p-6 space-y-4">
+                <input type="hidden" id="edit-lead-id">
+                
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Nama Lengkap Prospek:</label>
+                    <input type="text" id="edit-lead-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Nomor WhatsApp:</label>
+                        <input type="tel" id="edit-lead-phone" required class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none text-sm">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Status Progres Follow-Up:</label>
+                        <select id="edit-lead-status" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none text-sm">
+                            <option value="New">Baru (Belum Dihubungi)</option>
+                            <option value="Attempted">Mencoba Menghubungi</option>
+                            <option value="Contacted">Tersambung (Chatting)</option>
+                            <option value="Hot Prospek">Hot Prospek</option>
+                            <option value="Survey Lokasi">Booking / Survey Lokasi</option>
+                            <option value="Closed / Sold">Closed / Deal Unit</option>
+                            <option value="Lost">Lost / Tidak Tertarik</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Asal Kampanye Iklan:</label>
+                        <input type="text" id="edit-lead-campaign" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-slate-400 text-sm focus:outline-none cursor-not-allowed">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Pilihan Blok Kavling:</label>
+                        <input type="text" id="edit-lead-kavling" class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none text-sm">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Catatan Negosiasi / Kunjungan:</label>
+                    <textarea id="edit-lead-notes" rows="4" class="w-full p-3.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 focus:border-gold-500 focus:outline-none text-sm"></textarea>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-forest-850">
+                    <button type="button" onclick="deleteLead()" class="px-4 py-2.5 rounded-xl bg-red-950/60 border border-red-900/40 text-red-300 hover:bg-red-950 font-bold text-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i> Hapus Prospek
+                    </button>
+                    <div class="flex gap-3">
+                        <button type="button" onclick="closeModal('modalEditLead')" class="px-4 py-2.5 rounded-xl bg-forest-850 hover:bg-forest-800 text-slate-300 font-semibold text-sm transition">Batal</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm transition shadow-lg shadow-gold-500/15">Simpan Perubahan</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================== MODAL: TAMBAH TEMPLATE CHAT NEW ================== -->
+    <div id="modalAddTemplate" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+        <div class="bg-forest-900 border border-gold-500/20 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col text-slate-100">
+            <div class="bg-forest-950 px-6 py-4 border-b border-forest-850 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gold-100"><i class="fa-solid fa-message text-gold-500 mr-2"></i>Simpan Template Pesan Baru</h3>
+                <button onclick="closeModal('modalAddTemplate')" class="text-slate-400 hover:text-gold-400 transition text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form onsubmit="saveTemplateManual(event)" class="p-6 space-y-4">
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Judul / Kategori Template:</label>
+                    <input type="text" id="input-template-title" required placeholder="Contoh: 01. Follow-Up Sapaan Awal" class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 placeholder-slate-600 focus:border-gold-500 focus:outline-none text-sm">
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <label class="block text-xs font-bold text-gold-400 uppercase tracking-wide">Template Isi Pesan:</label>
+                        <span class="text-[10px] text-emerald-400">Gunakan tag: {nama} | {kavling}</span>
+                    </div>
+                    <textarea id="input-template-body" rows="6" required placeholder="Tulis isi template pesan di sini..." class="w-full p-3.5 rounded-xl bg-forest-950 border border-forest-850 text-gold-100 placeholder-slate-600 focus:border-gold-500 focus:outline-none text-sm font-mono leading-relaxed"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-forest-850">
+                    <button type="button" onclick="closeModal('modalAddTemplate')" class="px-4 py-2.5 rounded-xl bg-forest-850 hover:bg-forest-800 text-slate-300 font-semibold text-sm transition">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm transition shadow-lg shadow-gold-500/15">Simpan Template</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================== JAVASCRIPT SISTEM & ALGORITMA ================== -->
+    <script>
+        // State Global Aplikasi
+        let leads = [];
+        let templates = [];
+        let currentBlastQueue = [];
+        let isBlastRunning = false;
+        let selectedLeadIdForDeletion = null;
+
+        // Data Prospek Contoh (Demo Data)
+        const demoLeads = [
+            { id: "lead-1", name: "Bpk. Hermawan Wijaya", phone: "628124930219", campaign: "PAM - Jabodetabek Target Promo", status: "New", dateAdded: "2026-05-24T10:15:00.000Z", notes: "Tertarik kavling area puncak bukit Kopeng. Mencari unit view pegunungan bersih tanpa terhalang villa lain.", kavling: "Blok A-05" },
+            { id: "lead-2", name: "Ibu Dian Lestari", phone: "628773940291", campaign: "PAM - Lookalike Audience Villa Owner", status: "Contacted", dateAdded: "2026-05-23T14:30:00.000Z", notes: "Sedang berdiskusi dengan keluarga perihal opsi pembayaran angsuran bertahap 12 bulan.", kavling: "Blok C-12" },
+            { id: "lead-3", name: "Bpk. Michael Hartono", phone: "628132938102", campaign: "PAM - Retargeting Pengunjung Web", status: "Hot Prospek", dateAdded: "2026-05-24T08:45:00.000Z", notes: "Sangat berminat karena dekat dengan area pemandian air hangat. Rencana kunjungan survey lokasi hari Sabtu ini.", kavling: "Blok B-03" },
+            { id: "lead-4", name: "Ibu Rina Amalia", phone: "628951239845", campaign: "PAM - Jabodetabek Target Promo", status: "Survey Lokasi", dateAdded: "2026-05-22T09:12:00.000Z", notes: "Telah survey lapangan dengan tim sales. Sedang menunggu pricelist unit Blok B hadap utara.", kavling: "Blok B-08" },
+            { id: "lead-5", name: "Bpk. Dr. Gunawan", phone: "628213849102", campaign: "Input Manual (Sales)", status: "Closed / Sold", dateAdded: "2026-05-21T16:00:00.000Z", notes: "Telah melakukan pembayaran uang tanda jadi (booking fee) Rp 5 Juta untuk Unit A-01.", kavling: "Blok A-01" },
+            { id: "lead-6", name: "Ibu Citra Permata", phone: "628114920192", campaign: "PAM - Lookalike Audience Villa Owner", status: "New", dateAdded: "2026-05-25T11:05:00.000Z", notes: "Mengunduh file brosur dari form iklan Instagram. Belum dihubungi sama sekali.", kavling: "" }
+        ];
+
+        // Template Pesan Contoh
+        const defaultTemplates = [
+            {
+                id: "temp-1",
+                title: "01. Salam Pembuka & Brosur (Instan)",
+                body: "Halo Bpk/Ibu *{nama}*,\n\nTerima kasih telah berkunjung ke iklan kami mengenai *Pesona Alam Merbabu (PAM)* - Hunian & Kavling Villa Wisata Premium Kopeng.\n\nBerikut kami lampirkan e-Brosur, Site Plan, dan Daftar Harga Promo Kavling mulai dari *Rp 1,5 Juta/m²* dengan pemandangan pegunungan yang sangat sejuk (1500 MDPL).\n\nApakah Bpk/Ibu tertarik untuk memiliki kavling dengan view mengarah langsung ke Gunung Merbabu? 😊"
+            },
+            {
+                id: "temp-2",
+                title: "02. Undangan Survey Lapangan (Akhir Pekan)",
+                body: "Halo Bpk/Ibu *{nama}*,\n\nSalam hangat dari Kopeng Merbabu.\n\nKami mengundang Bpk/Ibu secara eksklusif untuk menghadiri agenda *VVIP Survey Day* di Pesona Alam Merbabu akhir pekan ini. Kita bisa sekaligus menikmati makan siang hangat serta fasilitas berendam air hangat alami di area *Hot Spring Pool*.\n\nApakah kiranya Bpk/Ibu ada kelonggaran waktu di hari Sabtu atau Minggu ini untuk berkunjung ke lokasi kavling idaman Anda? Slot kunjungan sangat terbatas!"
+            },
+            {
+                id: "temp-3",
+                title: "03. Penawaran Promo Terbatas",
+                body: "Kabar gembira untuk Bpk/Ibu *{nama}*!\n\nHanya tersisa pekan ini, promo potongan diskon langsung untuk unit kavling villa di Pesona Alam Merbabu. Nikmati kenyamanan investasi properti dengan sistem pintar jalan lingkungan aspal lebar 8 meter.\n\nJangan lewatkan momentum investasi terbaik ini sebelum harga naik resmi bulan depan.\n\nBalas pesan ini jika ingin mengamankan unit kavling pilihan Anda hari ini!"
+            }
+        ];
+
+        // Jalankan saat halaman dibuka pertama kali
+        window.addEventListener('DOMContentLoaded', () => {
+            // Cek penyimpanan Lokal di Browser (Local Storage)
+            const savedLeads = localStorage.getItem('pam_leads_local');
+            if (savedLeads) {
+                leads = JSON.parse(savedLeads);
+            } else {
+                leads = [...demoLeads];
+                saveToLocalStorage();
+            }
+
+            const savedTemplates = localStorage.getItem('pam_templates_local');
+            if (savedTemplates) {
+                templates = JSON.parse(savedTemplates);
+            } else {
+                templates = [...defaultTemplates];
+                saveToLocalStorage();
+            }
+
+            // Tampilkan data di UI
+            renderDashboard();
+            renderLeadsTable();
+            renderTemplates();
+            populateTemplateOptionsInBlast();
+            calculateBlastTargetCount();
+        });
+
+        // Simpan Data ke Local Storage
+        function saveToLocalStorage() {
+            localStorage.setItem('pam_leads_local', JSON.stringify(leads));
+            localStorage.setItem('pam_templates_local', JSON.stringify(templates));
+        }
+
+        // Set Ulang Database ke Data Awal Demo
+        function resetToDemoData() {
+            if (confirm("Apakah Anda yakin ingin menyetel ulang database ke data contoh awal? Semua perubahan data baru akan dihapus.")) {
+                leads = [...demoLeads];
+                templates = [...defaultTemplates];
+                saveToLocalStorage();
+                renderDashboard();
+                renderLeadsTable();
+                renderTemplates();
+                populateTemplateOptionsInBlast();
+                calculateBlastTargetCount();
+                showToast("Database sukses disetel ulang!", "success");
+            }
+        }
+
+        // Pindah Menu Tab
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-emerald-100 hover:bg-forest-900 flex items-center gap-2";
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-gold-500 text-forest-950 flex items-center gap-2 shadow-lg shadow-gold-500/25";
+            }
+
+            // Sync render ulang tab aktif
+            if (tabName === 'dashboard') renderDashboard();
+            if (tabName === 'leads') renderLeadsTable();
+            if (tabName === 'blast') {
+                calculateBlastTargetCount();
+                populateTemplateOptionsInBlast();
+            }
+            if (tabName === 'templates') renderTemplates();
+        }
+
+        // ================== TOAST NOTIFICATION ==================
+        function showToast(message, type = "success") {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-5 right-5 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-10 opacity-0 ${
+                type === 'success' ? 'bg-emerald-900 border border-emerald-500 text-emerald-100' : 'bg-red-950 border border-red-500 text-red-100'
+            }`;
+            
+            toast.innerHTML = `
+                <div class="text-xl"><i class="fa-solid ${type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-exclamation text-red-400'}"></i></div>
+                <div class="text-sm font-bold">${message}</div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ================== DASHBOARD GRAPH & METRICS ==================
+        function renderDashboard() {
+            const totalLeads = leads.length;
+            const contacted = leads.filter(l => l.status !== 'New').length;
+            const hot = leads.filter(l => l.status === 'Hot Prospek' || l.status === 'Survey Lokasi').length;
+            const sold = leads.filter(l => l.status === 'Closed / Sold').length;
+
+            document.getElementById('stat-total-leads').innerText = totalLeads;
+            document.getElementById('stat-contacted-leads').innerText = contacted;
+            document.getElementById('stat-hot-leads').innerText = hot;
+            document.getElementById('stat-sold-leads').innerText = sold;
+
+            const contactedPercent = totalLeads > 0 ? Math.round((contacted / totalLeads) * 100) : 0;
+            document.getElementById('stat-contacted-percent').innerText = `${contactedPercent}% dari total data saat ini`;
+
+            const conversionRate = totalLeads > 0 ? ((sold / totalLeads) * 100).toFixed(1) : "0.0";
+            document.getElementById('stat-conversion-rate').innerText = `Tingkat konversi deal: ${conversionRate}%`;
+
+            // Hitung data kampanye iklan
+            const c1 = leads.filter(l => l.campaign === 'PAM - Jabodetabek Target Promo').length;
+            const c2 = leads.filter(l => l.campaign === 'PAM - Lookalike Audience Villa Owner').length;
+            const c3 = leads.filter(l => l.campaign === 'PAM - Retargeting Pengunjung Web').length;
+
+            document.getElementById('campaign-1-count').innerText = `${c1} Leads`;
+            document.getElementById('campaign-2-count').innerText = `${c2} Leads`;
+            document.getElementById('campaign-3-count').innerText = `${c3} Leads`;
+
+            const maxCampaignLeads = Math.max(c1, c2, c3, 1);
+            document.getElementById('campaign-1-bar').style.width = `${(c1 / maxCampaignLeads) * 100}%`;
+            document.getElementById('campaign-2-bar').style.width = `${(c2 / maxCampaignLeads) * 100}%`;
+            document.getElementById('campaign-3-bar').style.width = `${(c3 / maxCampaignLeads) * 100}%`;
+
+            // Hitung Distribusi Status Progres
+            const statusLabelMap = {
+                'New': { label: 'Baru (New Lead)', barColor: 'bg-gold-500', textColor: 'text-gold-400' },
+                'Attempted': { label: 'Mencoba Hubungi', barColor: 'bg-sky-500', textColor: 'text-sky-400' },
+                'Contacted': { label: 'Tersambung / Chat', barColor: 'bg-blue-500', textColor: 'text-blue-400' },
+                'Hot Prospek': { label: 'Hot Prospek', barColor: 'bg-amber-600', textColor: 'text-amber-500' },
+                'Survey Lokasi': { label: 'Survey Lokasi', barColor: 'bg-indigo-500', textColor: 'text-indigo-400' },
+                'Closed / Sold': { label: 'Deal Unit (Sold)', barColor: 'bg-emerald-500', textColor: 'text-emerald-400' },
+                'Lost': { label: 'Tidak Minat / Lost', barColor: 'bg-red-500', textColor: 'text-red-400' }
+            };
+
+            let statusHTML = '';
+            for (const [key, info] of Object.entries(statusLabelMap)) {
+                const count = leads.filter(l => l.status === key).length;
+                const percentage = totalLeads > 0 ? Math.round((count / totalLeads) * 100) : 0;
+                
+                statusHTML += `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="font-bold text-slate-300 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full ${info.barColor} inline-block"></span>
+                                ${info.label}
+                            </span>
+                            <span class="${info.textColor} font-extrabold">${count} Prospek (${percentage}%)</span>
+                        </div>
+                        <div class="w-full bg-forest-950 h-1.5 rounded-full">
+                            <div class="h-full ${info.barColor} rounded-full" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('status-distribution-container').innerHTML = statusHTML;
+        }
+
+        // ================== DATABASE LEADS LOGIC ==================
+        function renderLeadsTable(filteredList = null) {
+            const currentList = filteredList || leads;
+            const tableBody = document.getElementById('leads-table-body');
+            const emptyState = document.getElementById('leads-empty-state');
+
+            tableBody.innerHTML = '';
+
+            if (currentList.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            const statusColors = {
+                'New': 'bg-gold-500/10 border border-gold-500/30 text-gold-400',
+                'Attempted': 'bg-sky-500/10 border border-sky-500/30 text-sky-400',
+                'Contacted': 'bg-blue-500/10 border border-blue-500/30 text-blue-400',
+                'Hot Prospek': 'bg-amber-600/10 border border-amber-500/30 text-amber-500',
+                'Survey Lokasi': 'bg-indigo-500/10 border border-indigo-500/30 text-indigo-400',
+                'Closed / Sold': 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400',
+                'Lost': 'bg-red-500/10 border border-red-500/30 text-red-400'
+            };
+
+            currentList.forEach(lead => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-forest-950/40 transition duration-150 group";
+                
+                const formattedDate = new Date(lead.dateAdded).toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+
+                tr.innerHTML = `
+                    <td class="p-4">
+                        <div class="font-bold text-slate-100">${lead.name}</div>
+                        <div class="text-xs text-gold-400 font-semibold flex items-center gap-1 mt-0.5">
+                            <i class="fa-brands fa-whatsapp"></i> +${lead.phone}
+                        </div>
+                    </td>
+                    <td class="p-4 text-xs text-slate-300 font-medium">${lead.campaign || 'Input Manual'}</td>
+                    <td class="p-4">
+                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold ${statusColors[lead.status] || 'bg-slate-800 text-slate-300'}">
+                            ${lead.status}
+                        </span>
+                    </td>
+                    <td class="p-4 text-xs text-slate-400">${formattedDate}</td>
+                    <td class="p-4 text-xs max-w-xs">
+                        <div class="truncate text-slate-300 group-hover:text-slate-100" title="${lead.notes || 'Tidak ada catatan.'}">
+                            ${lead.notes || '<span class="italic opacity-30">Tidak ada catatan</span>'}
+                        </div>
+                        ${lead.kavling ? `<div class="text-[10px] text-gold-500 font-bold mt-1 uppercase">Unit: ${lead.kavling}</div>` : ''}
+                    </td>
+                    <td class="p-4 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="editLeadModal('${lead.id}')" class="p-2 text-slate-400 hover:text-gold-400 bg-forest-900/40 hover:bg-forest-800 rounded-xl border border-forest-800 transition" title="Update Progres Prospek">
+                                <i class="fa-solid fa-user-gear"></i>
+                            </button>
+                            <button onclick="openInstantWhatsApp('${lead.id}')" class="p-2 text-forest-950 bg-emerald-500 hover:bg-emerald-400 rounded-xl transition shadow-lg shadow-emerald-500/10 flex items-center gap-1 text-xs font-bold" title="Hubungi via WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Chat
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // Cari dan Saring Data Leads
+        function filterLeads() {
+            const searchVal = document.getElementById('search-lead-input').value.toLowerCase();
+            const statusFilter = document.getElementById('filter-status-select').value;
+
+            const filtered = leads.filter(l => {
+                const matchesSearch = l.name.toLowerCase().includes(searchVal) || 
+                                      l.phone.includes(searchVal) || 
+                                      (l.campaign && l.campaign.toLowerCase().includes(searchVal));
+                
+                const matchesStatus = statusFilter === 'ALL' || l.status === statusFilter;
+                
+                return matchesSearch && matchesStatus;
+            });
+
+            renderLeadsTable(filtered);
+        }
+
+        // ================== WHATSAPP INTEGRATION & UTILS ==================
+        function openInstantWhatsApp(leadId) {
+            const lead = leads.find(l => l.id === leadId);
+            if (!lead) return;
+
+            // Gunakan template sapaan pertama (Default)
+            const activeTemplate = templates[0] || { body: "Halo Bpk/Ibu *{nama}*, terima kasih telah menghubungi Pesona Alam Merbabu Kopeng!" };
+            const parsedText = activeTemplate.body
+                .replace(/{nama}/g, lead.name)
+                .replace(/{kavling}/g, lead.kavling || "Kavling Pilihan");
+
+            // Update status otomatis dari New -> Attempted (jika baru)
+            if (lead.status === 'New') {
+                lead.status = 'Attempted';
+                lead.notes += `\n[Tindak Lanjut] Status berubah otomatis menjadi 'Attempted' via WhatsApp Chat.`;
+                saveToLocalStorage();
+                renderDashboard();
+                renderLeadsTable();
+            }
+
+            const waUrl = `https://web.whatsapp.com/send?phone=${lead.phone}&text=${encodeURIComponent(parsedText)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // ================== DATA HANDLING & CRUD ==================
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function saveLeadManual(event) {
+            event.preventDefault();
+            const name = document.getElementById('input-lead-name').value;
+            let phone = document.getElementById('input-lead-phone').value.replace(/[^0-9]/g, '');
+
+            // Ubah format 08... menjadi format internasional 628...
+            if (phone.startsWith('0')) {
+                phone = '62' + phone.substring(1);
+            }
+
+            const campaign = document.getElementById('input-lead-campaign').value;
+            const status = document.getElementById('input-lead-status').value;
+            const kavling = document.getElementById('input-lead-kavling').value;
+            const notes = document.getElementById('input-lead-notes').value;
+
+            const newLead = {
+                id: `manual-lead-${Date.now()}`,
+                name,
+                phone,
+                campaign,
+                status,
+                dateAdded: new Date().toISOString(),
+                notes,
+                kavling
+            };
+
+            leads.unshift(newLead);
+            saveToLocalStorage();
+            renderDashboard();
+            renderLeadsTable();
+            closeModal('modalAddLead');
+            document.getElementById('form-add-lead').reset();
+            showToast(`Data "${name}" sukses ditambahkan!`, "success");
+        }
+
+        // Update / Edit Prospek Modal
+        function editLeadModal(leadId) {
+            const lead = leads.find(l => l.id === leadId);
+            if (!lead) return;
+
+            selectedLeadIdForDeletion = leadId;
+
+            document.getElementById('edit-lead-id').value = lead.id;
+            document.getElementById('edit-lead-name').value = lead.name;
+            document.getElementById('edit-lead-phone').value = lead.phone;
+            document.getElementById('edit-lead-campaign').value = lead.campaign || 'Input Manual';
+            document.getElementById('edit-lead-status').value = lead.status;
+            document.getElementById('edit-lead-kavling').value = lead.kavling || '';
+            document.getElementById('edit-lead-notes').value = lead.notes || '';
+
+            openModal('modalEditLead');
+        }
+
+        function updateLeadDetail(event) {
+            event.preventDefault();
+            const id = document.getElementById('edit-lead-id').value;
+            const index = leads.findIndex(l => l.id === id);
+
+            if (index > -1) {
+                leads[index].name = document.getElementById('edit-lead-name').value;
+                leads[index].phone = document.getElementById('edit-lead-phone').value.replace(/[^0-9]/g, '');
+                leads[index].status = document.getElementById('edit-lead-status').value;
+                leads[index].kavling = document.getElementById('edit-lead-kavling').value;
+                leads[index].notes = document.getElementById('edit-lead-notes').value;
+
+                saveToLocalStorage();
+                renderDashboard();
+                renderLeadsTable();
+                closeModal('modalEditLead');
+                showToast("Progres prospek berhasil diupdate!", "success");
+            }
+        }
+
+        function deleteLead() {
+            if (!selectedLeadIdForDeletion) return;
+            if (confirm("Apakah Anda yakin ingin menghapus prospek ini secara permanen dari database?")) {
+                leads = leads.filter(l => l.id !== selectedLeadIdForDeletion);
+                saveToLocalStorage();
+                renderDashboard();
+                renderLeadsTable();
+                closeModal('modalEditLead');
+                showToast("Data prospek telah dihapus.", "success");
+            }
+        }
+
+        // ================== METADATA ADS CSV PARSER ==================
+        function handleCSVUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result;
+                parseAndImportCSV(text);
+            };
+            reader.readAsText(file);
+        }
+
+        function parseAndImportCSV(csvText) {
+            try {
+                const rows = csvText.split('\n');
+                if (rows.length < 2) {
+                    showToast("File CSV kosong atau tidak valid.", "error");
+                    return;
+                }
+
+                // Parse Baris Judul Kolom (Headers)
+                const headers = rows[0].split(',').map(h => h.trim().replace(/"/g, '').toLowerCase());
+                
+                // Cari Index Kolom Secara Otomatis
+                let nameIndex = headers.findIndex(h => h.includes('name') || h.includes('nama') || h.includes('full'));
+                let phoneIndex = headers.findIndex(h => h.includes('phone') || h.includes('telp') || h.includes('wa') || h.includes('number'));
+                let campaignIndex = headers.findIndex(h => h.includes('campaign') || h.includes('iklan') || h.includes('form') || h.includes('ad_name'));
+
+                // Set Default Index jika tidak cocok
+                if (nameIndex === -1) nameIndex = 0;
+                if (phoneIndex === -1) phoneIndex = 1;
+
+                let countAdded = 0;
+
+                for (let i = 1; i < rows.length; i++) {
+                    const rowContent = rows[i].trim();
+                    if (!rowContent) continue;
+
+                    // Support regex pemisah koma dengan pengaman tanda kutip ganda
+                    const columns = rowContent.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(col => col.trim().replace(/"/g, ''));
+                    
+                    if (columns.length <= Math.max(nameIndex, phoneIndex)) continue;
+
+                    let rawName = columns[nameIndex] || "Prospek Meta";
+                    let rawPhone = columns[phoneIndex] || "";
+                    let campaignName = campaignIndex !== -1 && columns[campaignIndex] ? columns[campaignIndex] : "Facebook Lead Form";
+
+                    // Normalisasi Nomor WhatsApp
+                    let cleanPhone = rawPhone.replace(/[^0-9]/g, '');
+                    if (cleanPhone.startsWith('0')) {
+                        cleanPhone = '62' + cleanPhone.substring(1);
+                    } else if (cleanPhone.startsWith('8')) {
+                        cleanPhone = '62' + cleanPhone;
+                    }
+
+                    if (!cleanPhone) continue;
+
+                    // Hindari Duplikasi Data Nomor Telepon
+                    if (leads.some(l => l.phone === cleanPhone)) continue;
+
+                    leads.unshift({
+                        id: `meta-lead-${Date.now()}-${i}`,
+                        name: rawName,
+                        phone: cleanPhone,
+                        campaign: campaignName,
+                        status: "New",
+                        dateAdded: new Date().toISOString(),
+                        notes: "Hasil Iklan Meta Ads (Diimpor otomatis).",
+                        kavling: ""
+                    });
+                    countAdded++;
+                }
+
+                if (countAdded > 0) {
+                    saveToLocalStorage();
+                    renderDashboard();
+                    renderLeadsTable();
+                    showToast(`Sukses mengimpor ${countAdded} data prospek baru!`, "success");
+                } else {
+                    showToast("Tidak ada prospek baru unik yang diimpor (sudah ada di database).", "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal mengurai file CSV. Pastikan struktur file valid.", "error");
+            }
+            document.getElementById('csv-file-input').value = "";
+        }
+
+        // ================== WHATSAPP MASS BLAST LOGIC ==================
+        function populateTemplateOptionsInBlast() {
+            const select = document.getElementById('blast-template-select');
+            select.innerHTML = '<option value="">-- Tulis / Ketik Manual --</option>';
+
+            templates.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.id;
+                opt.innerText = t.title;
+                select.appendChild(opt);
+            });
+        }
+
+        function applyTemplateToBlastMessage() {
+            const templateId = document.getElementById('blast-template-select').value;
+            const textarea = document.getElementById('blast-message-textarea');
+
+            if (!templateId) {
+                textarea.value = '';
+                return;
+            }
+
+            const active = templates.find(t => t.id === templateId);
+            if (active) {
+                textarea.value = active.body;
+            }
+        }
+
+        function insertTagIntoBlast(tag) {
+            const textarea = document.getElementById('blast-message-textarea');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const value = textarea.value;
+
+            textarea.value = value.substring(0, start) + tag + value.substring(end, value.length);
+            textarea.focus();
+            textarea.selectionStart = start + tag.length;
+            textarea.selectionEnd = start + tag.length;
+        }
+
+        function calculateBlastTargetCount() {
+            const filter = document.getElementById('blast-filter-status').value;
+            let targetList = leads;
+
+            if (filter !== 'ALL') {
+                targetList = leads.filter(l => l.status === filter);
+            }
+
+            document.getElementById('blast-penerima-count').innerText = `Jumlah sasaran: ${targetList.length} leads terpilih berdasarkan kriteria filter.`;
+        }
+
+        // Eksekusi Mass Blast
+        function startBlastQueue() {
+            if (isBlastRunning) {
+                showToast("Antrean Blast sedang berjalan saat ini.", "error");
+                return;
+            }
+
+            const filter = document.getElementById('blast-filter-status').value;
+            const rawMessage = document.getElementById('blast-message-textarea').value.trim();
+
+            if (!rawMessage) {
+                showToast("Isi pesan WhatsApp tidak boleh kosong.", "error");
+                return;
+            }
+
+            // Saring Target Prospek
+            currentBlastQueue = filter === 'ALL' ? [...leads] : leads.filter(l => l.status === filter);
+
+            if (currentBlastQueue.length === 0) {
+                showToast("Tidak ada prospek penerima yang sesuai kriteria saringan.", "error");
+                return;
+            }
+
+            if (confirm(`Apakah Anda yakin ingin mengirim pesan WhatsApp otomatis ke ${currentBlastQueue.length} prospek secara bertahap?`)) {
+                isBlastRunning = true;
+                
+                // Tampilkan Tracker Progress
+                document.getElementById('blast-progress-box').classList.remove('hidden');
+                document.getElementById('blast-idle-state').classList.add('hidden');
+
+                addLogToConsole("[MEMULAI]", `Memulai kampanye pengiriman massal ke ${currentBlastQueue.length} target.`, "text-gold-400 font-bold");
+                
+                // Mulai Antrean dari Indeks 0
+                runBlastStep(0, currentBlastQueue, rawMessage);
+            }
+        }
+
+        function runBlastStep(idx, queue, templateText) {
+            if (!isBlastRunning) {
+                addLogToConsole("[DIJEDA]", "Antrean pengiriman dijeda oleh Admin.", "text-red-400 font-bold");
+                return;
+            }
+
+            // Jika semua sudah dikirim
+            if (idx >= queue.length) {
+                isBlastRunning = false;
+                document.getElementById('blast-progress-percent').innerText = `100% (${queue.length}/${queue.length})`;
+                document.getElementById('blast-progress-bar').style.width = '100%';
+                document.getElementById('blast-progress-current-recipient').innerText = "Pengiriman massal selesai!";
+                
+                addLogToConsole("[BERHASIL]", `Seluruh pesan massal telah sukses dikirim ke ${queue.length} kontak.`, "text-emerald-400 font-bold");
+                showToast("WhatsApp Mass Blast Berhasil Diselesaikan!", "success");
+
+                setTimeout(() => {
+                    document.getElementById('blast-progress-box').classList.add('hidden');
+                    document.getElementById('blast-idle-state').classList.remove('hidden');
+                }, 4000);
+
+                return;
+            }
+
+            const delaySec = parseInt(document.getElementById('blast-delay-input').value) || 3;
+            const method = document.getElementById('blast-send-method').value;
+            const targetLead = queue[idx];
+
+            // Update Tampilan Bar Progres
+            const percentValue = Math.round((idx / queue.length) * 100);
+            document.getElementById('blast-progress-percent').innerText = `${percentValue}% (${idx}/${queue.length})`;
+            document.getElementById('blast-progress-bar').style.width = `${percentValue}%`;
+            document.getElementById('blast-progress-current-recipient').innerText = `Mengirim: ${targetLead.name} (+${targetLead.phone})`;
+
+            // Parsing Parameter Tag Dinamis
+            let messageReady = templateText
+                .replace(/{nama}/g, targetLead.name)
+                .replace(/{kavling}/g, targetLead.kavling || "Kavling Pilihan");
+
+            addLogToConsole("[PROSES]", `Mengirim ke ${targetLead.name} (+${targetLead.phone})...`, "text-slate-300");
+
+            setTimeout(() => {
+                if (method === 'direct') {
+                    // Direct Link WA Web (Membuka tab baru untuk klik kirim)
+                    const waUrl = `https://web.whatsapp.com/send?phone=${targetLead.phone}&text=${encodeURIComponent(messageReady)}`;
+                    window.open(waUrl, '_blank');
+                    addLogToConsole("[REDIRECTED]", `Tab WhatsApp Web dibuka untuk +${targetLead.phone}.`, "text-sky-400");
+                } else {
+                    // Cloud Simulator API (Selesai di Latar Belakang)
+                    addLogToConsole("[DELIVERED]", `Pesan terkirim ke +${targetLead.phone} [Status: Delivered]`, "text-emerald-400");
+                }
+
+                // Update Status Leads jika sebelumnya baru
+                if (targetLead.status === 'New') {
+                    targetLead.status = 'Attempted';
+                    targetLead.notes += `\n[Tindak Lanjut] Auto-Update ke 'Attempted' via WhatsApp Blast.`;
+                    saveToLocalStorage();
+                }
+
+                // Lanjut ke antrean nomor berikutnya
+                runBlastStep(idx + 1, queue, templateText);
+
+            }, delaySec * 1000);
+        }
+
+        function stopBlastQueue() {
+            isBlastRunning = false;
+            document.getElementById('blast-progress-current-recipient').innerText = "Pengiriman dihentikan oleh Anda.";
+            showToast("Antrean Blast dihentikan.", "error");
+        }
+
+        // Log Viewer
+        function addLogToConsole(tag, msg, cssColor = "text-slate-300") {
+            const container = document.getElementById('blast-logs-container');
+            const localTime = new Date().toLocaleTimeString('id-ID');
+
+            if (container.innerText.includes("[LOGS]")) {
+                container.innerHTML = '';
+            }
+
+            const logLine = document.createElement('div');
+            logLine.className = `leading-relaxed ${cssColor}`;
+            logLine.innerHTML = `<span class="opacity-40">[${localTime}]</span> <span class="font-bold">${tag}</span> ${msg}`;
+            container.appendChild(logLine);
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function clearBlastLogs() {
+            document.getElementById('blast-logs-container').innerHTML = `<div class="text-slate-500 italic">[LOGS] Tidak ada aktivitas pengiriman.</div>`;
+        }
+
+        // ================== TEMPLATES ENGINE LOGIC ==================
+        function renderTemplates() {
+            const grid = document.getElementById('templates-grid');
+            grid.innerHTML = '';
+
+            templates.forEach(t => {
+                const card = document.createElement('div');
+                card.className = "bg-forest-900/10 border border-forest-850 p-5 rounded-2xl flex flex-col justify-between gap-4";
+                
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h4 class="text-base font-extrabold text-gold-400">${t.title}</h4>
+                            <button onclick="deleteTemplate('${t.id}')" class="text-slate-500 hover:text-red-400 transition" title="Hapus Template"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed bg-forest-950 p-4 rounded-xl font-mono whitespace-pre-wrap select-all border border-forest-850 select-all">${t.body}</p>
+                    </div>
+                    <div class="pt-3 flex justify-between items-center border-t border-forest-850 text-[10px] text-slate-500 font-bold">
+                        <span>Tag Aktif: {nama} | {kavling}</span>
+                        <button onclick="copyTemplateToClipboard('${t.id}')" class="text-gold-400 hover:text-gold-300 flex items-center gap-1 font-extrabold transition text-xs"><i class="fa-regular fa-copy"></i> Salin Teks</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function saveTemplateManual(event) {
+            event.preventDefault();
+            const title = document.getElementById('input-template-title').value;
+            const body = document.getElementById('input-template-body').value;
+
+            templates.push({
+                id: `template-${Date.now()}`,
+                title,
+                body
+            });
+
+            saveToLocalStorage();
+            renderTemplates();
+            populateTemplateOptionsInBlast();
+            closeModal('modalAddTemplate');
+            document.getElementById('input-template-title').value = '';
+            document.getElementById('input-template-body').value = '';
+            showToast("Template baru berhasil disimpan!", "success");
+        }
+
+        function deleteTemplate(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus template ini?")) {
+                templates = templates.filter(t => t.id !== id);
+                saveToLocalStorage();
+                renderTemplates();
+                populateTemplateOptionsInBlast();
+                showToast("Template berhasil dihapus.", "success");
+            }
+        }
+
+        function copyTemplateToClipboard(id) {
+            const target = templates.find(t => t.id === id);
+            if (!target) return;
+
+            // Gunakan metode clipboard fallback aman untuk frame
+            const el = document.createElement('textarea');
+            el.value = target.body;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast("Teks template disalin ke clipboard!", "success");
+        }
+    </script>
+</body>
+</html>
